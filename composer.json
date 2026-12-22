@@ -1,0 +1,10 @@
+{
+  "name": "basills/cloudnest-php",
+  "description": "Framework-free PHP and MariaDB subscription management demo",
+  "type": "project",
+  "require": {"php": "^8.3", "ext-pdo": "*", "ext-pdo_mysql": "*", "ext-curl": "*", "ext-mbstring": "*", "ext-json": "*"},
+  "require-dev": {"phpunit/phpunit": "^11.5"},
+  "autoload": {"classmap": ["src/"]},
+  "scripts": {"test": "phpunit"},
+  "config": {"sort-packages": true, "allow-plugins": false}
+}

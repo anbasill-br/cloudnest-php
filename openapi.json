@@ -1,0 +1,14 @@
+{
+  "openapi":"3.0.3", "info":{"title":"Cloudnest Subscription Demo API","version":"1.0.0","description":"Fictional shared demo accounts; no real payment processing."},
+  "servers":[{"url":"/subscription-demo"}],
+  "paths":{
+    "/api/accounts":{"get":{"summary":"List demo accounts","responses":{"200":{"description":"Accounts"}}}},
+    "/api/plans":{"get":{"summary":"List plans","responses":{"200":{"description":"Plans"}}}},
+    "/api/accounts/{id}":{"get":{"summary":"Get account","parameters":[{"$ref":"#/components/parameters/AccountId"}],"responses":{"200":{"description":"Account"},"404":{"description":"Not found"}}}},
+    "/api/accounts/{id}/events":{"get":{"summary":"Get account activity and reminder inbox","parameters":[{"$ref":"#/components/parameters/AccountId"}],"responses":{"200":{"description":"Events"},"404":{"description":"Not found"}}}},
+    "/api/accounts/{id}/chat":{"post":{"summary":"Check status, list plans, renew, change plan, or send a chat message","parameters":[{"$ref":"#/components/parameters/AccountId"}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChatAction"}}}},"responses":{"200":{"description":"Reply and updated account"},"400":{"description":"Invalid action or plan"},"404":{"description":"Account not found"},"409":{"description":"Storage exceeds target plan"},"422":{"description":"Invalid request"}}}},
+    "/api/internal/reminders":{"post":{"summary":"Record due reminder events","security":[{"automationKey":[]}],"responses":{"200":{"description":"Created reminders"},"401":{"description":"Unauthorized"}}}},
+    "/api/telegram/webhook":{"post":{"summary":"Process optional Telegram message","security":[{"telegramSecret":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object"}}}},"responses":{"200":{"description":"Accepted"},"401":{"description":"Not configured or unauthorized"},"502":{"description":"Telegram delivery failed"}}}}
+  },
+  "components":{"parameters":{"AccountId":{"name":"id","in":"path","required":true,"schema":{"type":"string"},"example":"ava"}},"securitySchemes":{"automationKey":{"type":"apiKey","in":"header","name":"X-Automation-Key"},"telegramSecret":{"type":"apiKey","in":"header","name":"X-Telegram-Bot-Api-Secret-Token"}},"schemas":{"ChatAction":{"type":"object","required":["action"],"properties":{"action":{"type":"string","enum":["status","plans","renew","change_plan","message"]},"plan":{"type":"string","nullable":true,"enum":["starter","plus","pro"]},"message":{"type":"string","nullable":true,"maxLength":500}}}}}
+}

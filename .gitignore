@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+/vendor/
+.phpunit.cache/
+*.log
+*.sqlite*
+.DS_Store
